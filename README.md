@@ -18,11 +18,19 @@ nothing up front and only scales into strength:
 ## Local screening (dev window, kit harness@f8a952cf / scorer@7ca463b8)
 
 Screened with the kit's own simulator (`tools/sweep.ts`, mean over 4 fail
-keys). Best configuration — the one shipped here as `DEFAULT_PARAMS`:
+keys) and verified with the kit's own grader (`grade-local`, process driver).
+Best configuration — the one shipped here as `DEFAULT_PARAMS`:
 
-| config | dev net PnL (SOL) | worst fail key | coins | trips | wins | max DD |
-|---|---|---|---|---|---|---|
-| shipped | **+2.596** | +2.440 | 90 | 182 | 21 | 0.147 |
+| check | dev net PnL (SOL) | coins | 6h slices | max DD |
+|---|---|---|---|---|
+| sim mean (4 fail keys) | **+2.630** (worst +2.478) | 103 | — | 0.145 |
+| `grade-local` (authoritative) | **+2.795** | 106 | [28, 24, 25, 29] | 0.101 |
+
+`grade-local`: 161 round trips, 404 fills, win rate 0.149, two executions
+byte-identical (`reproduced: true`), guardrails all pass (`compliant: true`).
+The 6h slices all clear the 20-coin bar with margin (min 24) after the probe
+pace was stretched across the whole window (targetCoins 60, targetFills 400,
+paceSecs 86400); before that change the slices were [43, 15, 18, 16].
 
 The net is carried by a few pyramided runners (ex-best-trip still +0.391),
 which is the point of the design: on a fresh 6-hour final window the prize
